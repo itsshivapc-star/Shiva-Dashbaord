@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Cloud, Plus, X, TrendingUp, SmilePlus } from "lucide-react";
-import { NegativeThought, PositiveThought, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { NegativeThought, PositiveThought, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function ThoughtsPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [negativeThoughts, setNegativeThoughts] = useLocalStorage<NegativeThought[]>("negativeThoughts", []);
   const [positiveThoughts, setPositiveThoughts] = useLocalStorage<PositiveThought[]>("positiveThoughts", []);
   const [newNegativeThought, setNewNegativeThought] = useState("");
@@ -26,7 +27,7 @@ export default function ThoughtsPage() {
     if (newNegativeThought.trim()) {
       const thought: NegativeThought = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         thought: newNegativeThought.trim(),
       };
       setNegativeThoughts([...negativeThoughts, thought]);
@@ -39,7 +40,7 @@ export default function ThoughtsPage() {
     if (newPositiveThought.trim()) {
       const thought: PositiveThought = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         thought: newPositiveThought.trim(),
       };
       setPositiveThoughts([...positiveThoughts, thought]);

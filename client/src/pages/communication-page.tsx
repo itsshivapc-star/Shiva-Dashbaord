@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { MessageCircle, Plus, X, Mail } from "lucide-react";
-import { Communication, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { Communication, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Progress } from "@/components/ui/progress";
 
 export default function CommunicationPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [communications, setCommunications] = useLocalStorage<Communication[]>("communications", []);
   const [newTask, setNewTask] = useState("");
 
@@ -23,7 +24,7 @@ export default function CommunicationPage() {
     if (newTask.trim()) {
       const comm: Communication = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         task: newTask.trim(),
         completed: false,
       };

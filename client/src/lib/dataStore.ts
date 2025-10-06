@@ -62,6 +62,10 @@ export function generateId(): string {
   return Date.now().toString() + Math.random().toString(36).substring(2, 9);
 }
 
+export function getDateString(date: Date): string {
+  return format(date, "yyyy-MM-dd");
+}
+
 export function getCurrentDateString(): string {
   return format(new Date(), "yyyy-MM-dd");
 }

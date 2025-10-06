@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Target, Plus, X, TrendingUp } from "lucide-react";
-import { Goal, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { Goal, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Progress } from "@/components/ui/progress";
 
 export default function GoalsPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [goals, setGoals] = useLocalStorage<Goal[]>("goals", []);
   const [newGoal, setNewGoal] = useState("");
 
@@ -23,7 +24,7 @@ export default function GoalsPage() {
     if (newGoal.trim()) {
       const goal: Goal = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         title: newGoal.trim(),
         completed: false,
       };

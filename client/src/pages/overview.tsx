@@ -1,12 +1,12 @@
-import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Target, CheckSquare, Cloud, Zap, Heart, MessageCircle, Film, TrendingUp } from "lucide-react";
 import { Goal, Task, NegativeThought, PositiveThought, EnergyLog, WellnessLog, Communication, Entertainment, filterByDate } from "@/lib/dataStore";
 
 export default function Overview() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const dateStr = format(selectedDate, "yyyy-MM-dd");
 
   const [goals] = useLocalStorage<Goal[]>("goals", []);

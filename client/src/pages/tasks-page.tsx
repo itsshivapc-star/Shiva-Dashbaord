@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckSquare, Plus, X, ListTodo } from "lucide-react";
-import { Task, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { Task, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Progress } from "@/components/ui/progress";
 
 export default function TasksPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
   const [newTask, setNewTask] = useState("");
 
@@ -23,7 +24,7 @@ export default function TasksPage() {
     if (newTask.trim()) {
       const task: Task = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         title: newTask.trim(),
         completed: false,
       };

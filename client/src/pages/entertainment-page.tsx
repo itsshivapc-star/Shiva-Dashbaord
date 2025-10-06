@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Film, Plus, X, PlayCircle } from "lucide-react";
-import { Entertainment, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { Entertainment, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Progress } from "@/components/ui/progress";
 
 export default function EntertainmentPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [entertainment, setEntertainment] = useLocalStorage<Entertainment[]>("entertainment", []);
   const [newActivity, setNewActivity] = useState("");
 
@@ -23,7 +24,7 @@ export default function EntertainmentPage() {
     if (newActivity.trim()) {
       const ent: Entertainment = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         activity: newActivity.trim(),
         completed: false,
       };

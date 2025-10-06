@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Heart, Plus, X, Activity } from "lucide-react";
-import { WellnessLog, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { WellnessLog, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 
 export default function WellnessPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [wellnessLogs, setWellnessLogs] = useLocalStorage<WellnessLog[]>("wellnessLogs", []);
   const [newActivity, setNewActivity] = useState("");
 
@@ -19,7 +20,7 @@ export default function WellnessPage() {
     if (newActivity.trim()) {
       const log: WellnessLog = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         activity: newActivity.trim(),
       };
       setWellnessLogs([...wellnessLogs, log]);

@@ -7,7 +7,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DateSelector } from "@/components/DateSelector";
-import { useState } from "react";
+import { DateProvider, useDate } from "@/contexts/DateContext";
 
 import Overview from "@/pages/overview";
 import GoalsPage from "@/pages/goals-page";
@@ -35,8 +35,8 @@ function Router() {
   );
 }
 
-function App() {
-  const [selectedDate, setSelectedDate] = useState(new Date());
+function AppContent() {
+  const { selectedDate, setSelectedDate } = useDate();
   
   const style = {
     "--sidebar-width": "16rem",
@@ -44,29 +44,37 @@ function App() {
   };
 
   return (
+    <SidebarProvider style={style as React.CSSProperties}>
+      <div className="flex h-screen w-full">
+        <AppSidebar />
+        <div className="flex flex-col flex-1 overflow-hidden">
+          <header className="flex items-center justify-between px-6 py-4 border-b bg-background sticky top-0 z-10">
+            <div className="flex items-center gap-4">
+              <SidebarTrigger data-testid="button-sidebar-toggle" />
+              <h2 className="text-lg font-semibold">Daily Wellness Tracker</h2>
+            </div>
+            <div className="flex items-center gap-4">
+              <DateSelector selectedDate={selectedDate} onDateChange={setSelectedDate} />
+              <ThemeToggle />
+            </div>
+          </header>
+          <main className="flex-1 overflow-auto p-6">
+            <Router />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
+
+function App() {
+  return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <SidebarProvider style={style as React.CSSProperties}>
-          <div className="flex h-screen w-full">
-            <AppSidebar />
-            <div className="flex flex-col flex-1 overflow-hidden">
-              <header className="flex items-center justify-between px-6 py-4 border-b bg-background sticky top-0 z-10">
-                <div className="flex items-center gap-4">
-                  <SidebarTrigger data-testid="button-sidebar-toggle" />
-                  <h2 className="text-lg font-semibold">Daily Wellness Tracker</h2>
-                </div>
-                <div className="flex items-center gap-4">
-                  <DateSelector selectedDate={selectedDate} onDateChange={setSelectedDate} />
-                  <ThemeToggle />
-                </div>
-              </header>
-              <main className="flex-1 overflow-auto p-6">
-                <Router />
-              </main>
-            </div>
-          </div>
-        </SidebarProvider>
-        <Toaster />
+        <DateProvider>
+          <AppContent />
+          <Toaster />
+        </DateProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

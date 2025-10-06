@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { useDate } from "@/contexts/DateContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Zap, Plus, X, Activity } from "lucide-react";
-import { EnergyLog, generateId, getCurrentDateString, filterByDate } from "@/lib/dataStore";
+import { EnergyLog, generateId, getDateString, filterByDate } from "@/lib/dataStore";
 import { Badge } from "@/components/ui/badge";
 
 export default function EnergyPage() {
-  const [selectedDate] = useState(new Date());
+  const { selectedDate } = useDate();
   const [energyLogs, setEnergyLogs] = useLocalStorage<EnergyLog[]>("energyLogs", []);
   const [newActivity, setNewActivity] = useState("");
   const [impact, setImpact] = useState<"positive" | "neutral" | "negative">("neutral");
@@ -25,7 +26,7 @@ export default function EnergyPage() {
     if (newActivity.trim()) {
       const log: EnergyLog = {
         id: generateId(),
-        date: getCurrentDateString(),
+        date: getDateString(selectedDate),
         activity: newActivity.trim(),
         impact,
       };
